@@ -18,24 +18,24 @@
   "commands": {
     "save-selection": {
       "suggested_key": {
-        "default": "Ctrl+S"
+        "default": "Ctrl+S",
+        "mac": "MacCtrl+D"
       },
       "description": "Save currently selected text"
     }
   },
   "action": {
     "default_title": "Save On Highlighted",
-    "default_popup": "popup.html"
-  },
-  "content_scripts": [
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "content.js"
-      ],
-      "run_at": "document_idle"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/save-16.png",
+      "32": "icons/save-32.png"
     }
-  ]
+  },
+  "icons": {
+    "16": "icons/save-16.png",
+    "32": "icons/save-32.png",
+    "48": "icons/save-48.png",
+    "128": "icons/save-128.png"
+  }
 }

@@ -15,12 +15,21 @@ chrome.commands.onCommand.addListener(async (command) => {
   }
 
   try {
-    const [{ result }] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      func: () => window.getSelection()?.toString() ?? ""
+    const readSelection = () => ({
+      focused: document.hasFocus() && !document.activeElement?.matches("iframe, frame"),
+      selection: window.getSelection()?.toString() ?? ""
+    });
+    const frames = await chrome.scripting.executeScript({
+      target: { tabId: tab.id, allFrames: true },
+      func: readSelection
+    }).catch(() => {
+      // A restricted subframe can prevent Chrome from injecting into all frames.
+      return chrome.scripting.executeScript({ target: { tabId: tab.id }, func: readSelection });
     });
 
-    const normalized = normalizeSelection(result);
+    const source = frames.find(({ result }) => result?.focused) ??
+      frames.find(({ frameId }) => frameId === 0);
+    const normalized = normalizeSelection(source?.result?.selection);
     if (!normalized) {
       return;
     }

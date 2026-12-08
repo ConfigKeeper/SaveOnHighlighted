@@ -1,17 +1,13 @@
 # Save On Highlighted
 
-Browser extension for Chrome/Comet that helps collect unfamiliar words or short phrases while studying English.
-
-Select text on any page, press a hotkey, and save entries line-by-line for export to Anki workflows.
+Save words and phrases from web pages in Chrome or Comet, then export them as a plain-text list for Anki.
 
 ## Features
 
-- Save selected text with `Ctrl+S`
-- Store session entries in local extension storage
-- Editable preview field before export
-- Export session to `.txt` (`one line = one entry`)
-- Light and dark popup theme
-- Export fallback path for browsers with unstable background downloads API
+- Save selected text with `Control+D` (`⌃D`) on macOS or `Ctrl+S` on other platforms.
+- Review and edit saved entries in the extension popup.
+- Export the session as a `.txt` file with one entry per line.
+- Switch between light and dark themes.
 
 ## Installation (Developer Mode)
 
@@ -21,13 +17,18 @@ Select text on any page, press a hotkey, and save entries line-by-line for expor
 4. Click **Load unpacked**.
 5. Select the project folder.
 
+After updating the extension, reload it in `chrome://extensions`.
+
 ## Usage
 
-1. Start reading in the browser.
-2. Highlight an unknown word or phrase.
-3. Press `Ctrl+S` to append it to the current session.
-4. Open the extension popup to review or edit collected lines.
-5. Click **Finish Session** to export a `.txt` file.
+1. Highlight a word or phrase on a web page.
+2. Press **Control+D** on macOS or **Ctrl+S** on other platforms.
+3. Open the extension popup to review or edit the saved entries.
+4. Click **Finish Session** to export the list.
+
+Chrome keeps manually assigned shortcuts across updates. The popup shows the active shortcut. To change it, open `chrome://extensions/shortcuts` and edit **Save currently selected text**.
+
+If the shortcut does not respond, try it on a regular `https://` page and check the extension’s site access. Chrome restricts access to its settings pages, the Chrome Web Store, and the built-in PDF viewer.
 
 ## Anki Import
 

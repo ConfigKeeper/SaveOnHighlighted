@@ -3,6 +3,7 @@ const previewEl = document.getElementById("preview");
 const finishBtn = document.getElementById("finishBtn");
 const clearBtn = document.getElementById("clearBtn");
 const themeToggleEl = document.getElementById("themeToggle");
+const shortcutHintEl = document.getElementById("shortcutHint");
 const THEME_KEY = "popupTheme";
 let saveTimer = null;
 
@@ -10,11 +11,24 @@ void init();
 
 async function init() {
   loadTheme();
+  void showShortcut();
   await refreshPreview();
   finishBtn.addEventListener("click", onFinishSession);
   clearBtn.addEventListener("click", onClearSession);
   previewEl.addEventListener("input", onPreviewInput);
   themeToggleEl.addEventListener("change", onThemeToggle);
+}
+
+async function showShortcut() {
+  try {
+    const commands = await chrome.commands.getAll();
+    const shortcut = commands.find(({ name }) => name === "save-selection")?.shortcut;
+    shortcutHintEl.textContent = shortcut ? `Save selection with ${shortcut}` :
+      "Set a save shortcut in chrome://extensions/shortcuts";
+    shortcutHintEl.hidden = false;
+  } catch (error) {
+    console.error("Failed to read the save shortcut:", error);
+  }
 }
 
 async function onFinishSession() {
